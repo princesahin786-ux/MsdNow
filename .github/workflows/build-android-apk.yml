@@ -23,7 +23,9 @@ jobs:
         with:
           channel: stable
           cache: true
-
+      - name: Generate Android project files
+        working-directory: msdnow_flutter
+        run: flutter create --platforms=android --project-name msdnow .
       - name: Install dependencies
         working-directory: msdnow_flutter
         run: flutter pub get
