@@ -1,0 +1,40 @@
+
+name: Build MsdNow Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "msdnow_flutter/**"
+      - ".github/workflows/build-android-apk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        working-directory: msdnow_flutter
+        run: flutter pub get
+
+      - name: Build APK
+        working-directory: msdnow_flutter
+        run: flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: msdnow-android-apk
+          path: msdnow_flutter/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 14
