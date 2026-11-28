@@ -53,7 +53,38 @@ class _MsdNowAppState extends State<MsdNowApp> {
     Container(padding: const EdgeInsets.all(18), decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF087D42), Color(0xFF19A65B)]), borderRadius: BorderRadius.circular(20)), child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('YOUR ELECTRONICS, DELIVERED', style: TextStyle(color: Colors.white70, fontSize: 11, fontWeight: FontWeight.bold)), SizedBox(height: 8), Text('Big Deals\nBig Savings!', style: TextStyle(color: Colors.white, fontSize: 27, fontWeight: FontWeight.w900)), SizedBox(height: 8), Text('Order-based delivery across Murshidabad', style: TextStyle(color: Colors.white))])),
     const SizedBox(height: 16), TextField(onChanged: (v) => setState(() { query = v; tab = 1; }), decoration: InputDecoration(hintText: 'Search smartphones, TV, AC...', prefixIcon: const Icon(Icons.search), filled: true, fillColor: Colors.white, border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none))),
     const SizedBox(height: 20), const SectionTitle('Shop by category'), const SizedBox(height: 10),
-    SizedBox(height: 94, child: ListView(scrollDirection: Axis.horizontal, children: ['Smartphone','TV','AC','Fridge','Microwave','Washing Machine'].map((c) => GestureDetector(onTap: () => setState(() { category = c; tab = 1; }), child: Container(width: 83, margin: const EdgeInsets.only(right: 9), padding: const EdgeInsets.all(8), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)), child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [Text(categoryEmoji(c), style: const TextStyle(fontSize: 28)), const SizedBox(height: 5), Text(c, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600))])))).toList()),
+        SizedBox(
+      height: 94,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        children: ['Smartphone', 'TV', 'AC', 'Fridge', 'Microwave', 'Washing Machine']
+            .map((c) => GestureDetector(
+                  onTap: () => setState(() {
+                    category = c;
+                    tab = 1;
+                  }),
+                  child: Container(
+                    width: 83,
+                    margin: const EdgeInsets.only(right: 9),
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(categoryEmoji(c), style: const TextStyle(fontSize: 28)),
+                        const SizedBox(height: 5),
+                        Text(c, maxLines: 1, overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600)),
+                      ],
+                    ),
+                  ),
+                ))
+            .toList(),
+      ),
+    ),
     const SizedBox(height: 18), const SectionTitle('Popular products'), const SizedBox(height: 10), productGrid(products.take(4).toList()),
     const SizedBox(height: 16), Container(padding: const EdgeInsets.all(14), decoration: BoxDecoration(color: const Color(0xFFE5F5E8), borderRadius: BorderRadius.circular(14)), child: const Row(children: [Icon(Icons.local_shipping_outlined, color: green), SizedBox(width: 10), Expanded(child: Text('Delivery date is confirmed after product and location verification.', style: TextStyle(color: ink, fontWeight: FontWeight.w600, fontSize: 12)))]))
   ]);
